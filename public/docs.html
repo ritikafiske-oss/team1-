@@ -1,0 +1,908 @@
+<!--
+  OLD API DOCUMENTATION FILE
+  This file is kept as a backup.
+  The active API documentation is located at:
+  docs/api-integration.html
+
+  The server currently serves docs/api-integration.html
+  through GET /api/v1/docs.
+
+  
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes & Bookmarks API | Developer Documentation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #263247;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #111c32;
+            color: white;
+            padding: 22px 7%;
+        }
+
+        header h1 {
+            font-size: 23px;
+        }
+
+        header p {
+            color: #b8c4d8;
+            font-size: 14px;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        aside {
+            width: 250px;
+            background: #17243b;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        aside h3 {
+            color: #9eacc4;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin: 20px 0 10px;
+        }
+
+        aside a {
+            display: block;
+            color: #d5deed;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        aside a:hover {
+            background: #2b3d5b;
+            color: white;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1100px;
+            padding: 40px;
+            min-width: 0;
+        }
+
+        section {
+            background: white;
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border: 1px solid #e5eaf2;
+        }
+
+        h2 {
+            color: #14233d;
+            margin-bottom: 15px;
+            font-size: 23px;
+        }
+
+        h3 {
+            color: #243a5c;
+            margin: 20px 0 10px;
+            font-size: 17px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        .base-url {
+            background: #eef3ff;
+            border-left: 4px solid #3867df;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-wrap: anywhere;
+            font-weight: bold;
+        }
+
+        .endpoint {
+            border: 1px solid #e5eaf2;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+
+        .get {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .post {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .put {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+            overflow-wrap: anywhere;
+        }
+
+        pre {
+            background: #111c32;
+            color: #e2e8f0;
+            padding: 18px;
+            border-radius: 7px;
+            overflow-x: auto;
+            margin: 12px 0;
+            font-size: 13px;
+        }
+
+        .note {
+            background: #fff8e6;
+            border-left: 4px solid #e6a323;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .security {
+            background: #fff8e6;
+            border-left: 4px solid #e6a323;
+            padding: 18px;
+            border-radius: 6px;
+        }
+
+        ul {
+            padding-left: 22px;
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #e5eaf2;
+            padding: 11px;
+            text-align: left;
+        }
+
+        th {
+            background: #eef3ff;
+            color: #243a5c;
+        }
+
+        .endpoint-description {
+            margin-top: 12px;
+        }
+
+        footer {
+            text-align: center;
+            color: #718096;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                display: block;
+            }
+
+            aside {
+                width: 100%;
+            }
+
+            main {
+                padding: 18px;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Notes & Bookmarks API</h1>
+    <p>Developer Documentation · API Reference & Integration Guide</p>
+</header>
+
+<div class="layout">
+
+    <aside>
+        <h3>Getting Started</h3>
+        <a href="#overview">Overview</a>
+        <a href="#authentication">Authentication</a>
+        <a href="#integration">API Integration</a>
+
+        <h3>API Reference</h3>
+        <a href="#notes">Notes API</a>
+        <a href="#bookmarks">Bookmarks API</a>
+
+        <h3>Additional Information</h3>
+        <a href="#permissions">Access Permissions</a>
+        <a href="#responses">Responses & Errors</a>
+        <a href="#security">Security Guidelines</a>
+    </aside>
+
+    <main>
+
+        <!-- API Overview -->
+        <section id="overview">
+            <h2>API Overview</h2>
+
+            <p>
+                The Notes & Bookmarks API allows authorized users to
+                create, retrieve, update and delete their notes and
+                bookmarks through HTTP requests.
+            </p>
+
+            <p>
+                The API accepts JSON request data and returns responses
+                in JSON format. It can be integrated with websites,
+                web applications and other backend applications.
+            </p>
+
+            <h3>Base URL</h3>
+
+            <div class="base-url">
+                http://localhost:3000/api/v1
+            </div>
+
+            <div class="note">
+                This URL is for local development and testing.
+                After deployment, replace it with the public HTTPS
+                API Base URL.
+            </div>
+        </section>
+
+        <!-- Authentication -->
+        <section id="authentication">
+            <h2>Authentication</h2>
+
+
+<h3>Documentation Access</h3>
+
+<p>
+  Access to the API documentation is protected using API key
+authentication. Users must provide a valid API key assigned
+to their account to access the documentation endpoint.
+</p>
+
+<h3>Documentation Endpoint</h3>
+
+<pre><code>GET /docs</code></pre>
+
+<h3>Required Request Header</h3>
+
+<pre><code>x-api-key: YOUR_API_KEY</code></pre>
+
+<h3>Access Responses</h3>
+
+<ul>
+    <li><strong>200 OK:</strong> Documentation accessed successfully with a valid API key.</li>
+    <li><strong>401 Unauthorized:</strong> API key is missing or invalid.</li>
+</ul>
+
+<div class="note">
+    Note: The documentation endpoint accepts API key authentication
+    only. JWT Bearer tokens cannot be used to access /docs.
+</div>
+
+
+            <p>
+                Protected Notes and Bookmarks endpoints require
+                authentication using an assigned API key.
+            </p>
+
+            <h3>Required Request Header</h3>
+
+            <pre><code>x-api-key: YOUR_API_KEY</code></pre>
+
+            <p>
+                Include your assigned API key in every protected
+                Notes and Bookmarks API request.
+            </p>
+
+            <h3>Alternative Authentication</h3>
+
+            <p>
+               JWT access tokens are also supported as an alternative
+authentication method.
+            </p>
+
+            <pre><code>Authorization: Bearer YOUR_ACCESS_TOKEN</code></pre>
+
+            <h3>Content Type</h3>
+
+            <pre><code>Content-Type: application/json</code></pre>
+
+            <div class="note">
+                API keys are assigned to registered users.
+                Contact your administrator if you need assistance
+                with your API credentials.
+            </div>
+        </section>
+
+        <!-- API Integration -->
+        <section id="integration">
+            <h2>API Integration</h2>
+
+            <p>
+                The API can be integrated with different programming
+                languages and backend frameworks that support HTTP
+                requests and JSON.
+            </p>
+
+            <h3>Example: Node.js Fetch Request</h3>
+
+            <pre><code>const response = await fetch(
+    'http://localhost:3000/api/v1/notes',
+    {
+        method: 'GET',
+        headers: {
+            'x-api-key': process.env.API_KEY
+        }
+    }
+);
+
+const data = await response.json();
+
+console.log(data);</code></pre>
+
+            <h3>Example: Create a Note</h3>
+
+            <pre><code>const response = await fetch(
+    'http://localhost:3000/api/v1/notes',
+    {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': process.env.API_KEY
+        },
+        body: JSON.stringify({
+            title: 'My First Note',
+            content: 'This is my note content.',
+            tags: ['personal', 'important']
+        })
+    }
+);
+
+const data = await response.json();
+
+console.log(data);</code></pre>
+
+            <h3>Important Integration Notes</h3>
+
+            <ul>
+                <li>Replace the example API key with your assigned key.</li>
+                <li>Use the correct deployed Base URL after deployment.</li>
+                <li>Send JSON data with the appropriate Content-Type header.</li>
+                <li>Store API keys securely in backend environment variables.</li>
+                <li>Never expose secret API keys in public frontend code.</li>
+            </ul>
+        </section>
+
+        <!-- Notes API -->
+        <section id="notes">
+            <h2>Notes API</h2>
+
+            <p>Base endpoint: <code>/notes</code></p>
+
+            <!-- Create Note -->
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <code>/notes</code>
+
+                <p class="endpoint-description">
+                    Create a new note for the authenticated user.
+                </p>
+
+                <h3>Request Body</h3>
+
+                <pre><code>{
+    "title": "My First Note",
+    "content": "This is my note content.",
+    "tags": ["personal", "important"]
+}</code></pre>
+
+                <h3>Field Details</h3>
+
+                <ul>
+                    <li><strong>title:</strong> Required string, maximum 200 characters.</li>
+                    <li><strong>content:</strong> Required non-empty string.</li>
+                    <li><strong>tags:</strong> Optional array of strings.</li>
+                </ul>
+
+                <h3>Success Response</h3>
+
+                <p><strong>HTTP Status:</strong> 201 Created</p>
+
+                <pre><code>{
+    "success": true,
+    "message": "Note created successfully",
+    "data": {
+        "id": 1,
+        "title": "My First Note",
+        "content": "This is my note content.",
+        "tags": ["personal", "important"]
+    }
+}</code></pre>
+
+                <p><strong>Note:</strong> The response data shows the
+                main fields; the actual returned record may contain
+                additional database fields.</p>
+            </div>
+
+            <!-- Get All Notes -->
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <code>/notes</code>
+
+                <p class="endpoint-description">
+                    Retrieve all notes accessible to the authenticated user.
+                </p>
+
+                <h3>Access Permissions</h3>
+
+                <ul>
+                    <li><strong>Normal User:</strong> Retrieves only their own notes.</li>
+                    <li><strong>Super Admin:</strong> Retrieves notes belonging to all users.</li>
+                </ul>
+
+                <h3>Success Response</h3>
+
+                <p><strong>HTTP Status:</strong> 200 OK</p>
+
+                <p>
+                    Returns a JSON response containing the retrieved
+                    notes and the success message:
+                    <code>Notes retrieved successfully</code>.
+                </p>
+            </div>
+
+            <!-- Get Note by ID -->
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <code>/notes/:id</code>
+
+                <p class="endpoint-description">
+                    Retrieve a specific note using its unique ID.
+                </p>
+
+                <h3>Request Parameter</h3>
+
+                <ul>
+                    <li><strong>id:</strong> Unique ID of the note.</li>
+                </ul>
+
+                <h3>Access Permissions</h3>
+
+                <ul>
+                    <li><strong>Normal User:</strong> Can retrieve only their own notes.</li>
+                    <li><strong>Super Admin:</strong> Can retrieve notes belonging to all users.</li>
+                </ul>
+
+                <h3>Responses</h3>
+
+                <ul>
+                    <li><strong>200 OK:</strong> Note retrieved successfully.</li>
+                    <li><strong>404 Not Found:</strong> Note not found or not accessible.</li>
+                </ul>
+            </div>
+
+            <!-- Update Note -->
+            <div class="endpoint">
+                <span class="method put">PUT</span>
+                <code>/notes/:id</code>
+
+                <p class="endpoint-description">
+                    Update an existing note using its unique ID.
+                </p>
+
+                <h3>Request Parameter</h3>
+
+                <ul>
+                    <li><strong>id:</strong> Unique ID of the note to update.</li>
+                </ul>
+
+                <h3>Request Body</h3>
+
+                <pre><code>{
+    "title": "Updated Note",
+    "content": "Updated note content.",
+    "tags": ["updated", "testing"]
+}</code></pre>
+
+                <p>
+                    Send the complete set of desired note values. The update
+operation replaces the stored title, content and tags.
+If tags are omitted, they default to an empty array.
+                </p>
+
+                <h3>Success Response</h3>
+
+                <p><strong>HTTP Status:</strong> 200 OK</p>
+
+                <p>Message: <code>Note updated successfully</code>.</p>
+
+                <h3>Error Response</h3>
+
+                <p><strong>404 Not Found:</strong> Note not found or not accessible.</p>
+            </div>
+
+            <!-- Delete Note -->
+            <div class="endpoint">
+                <span class="method delete">DELETE</span>
+                <code>/notes/:id</code>
+
+                <p class="endpoint-description">
+                    Delete a note using its unique ID.
+                </p>
+
+                <h3>Request Parameter</h3>
+
+                <ul>
+                    <li><strong>id:</strong> Unique ID of the note to delete.</li>
+                </ul>
+
+                <h3>Success Response</h3>
+
+                <p><strong>HTTP Status:</strong> 200 OK</p>
+
+                <p>Message: <code>Note deleted successfully</code>.</p>
+
+                <h3>Error Response</h3>
+
+                <p><strong>404 Not Found:</strong> Note not found or not accessible.</p>
+            </div>
+        </section>
+
+        <!-- Bookmarks API -->
+        <section id="bookmarks">
+            <h2>Bookmarks API</h2>
+
+            <p>Base endpoint: <code>/bookmarks</code></p>
+
+            <!-- Create Bookmark -->
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <code>/bookmarks</code>
+
+                <p class="endpoint-description">
+                    Create a new bookmark for the authenticated user.
+                </p>
+
+                <h3>Request Body</h3>
+
+                <pre><code>{
+    "url": "https://example.com",
+    "title": "Example Website",
+    "description": "A useful website",
+    "category": "Technology",
+    "tags": ["development", "reference"]
+}</code></pre>
+
+                <h3>Field Details</h3>
+
+                <ul>
+                    <li><strong>url:</strong> Required field. Must not be NULL in the database. A valid URL format is recommended.</li>
+                    <li><strong>title:</strong> Optional string, maximum 200 characters.</li>
+                    <li><strong>description:</strong> Optional string.</li>
+                    <li><strong>category:</strong> Optional string, maximum 50 characters.</li>
+                    <li><strong>tags:</strong> Optional array of strings.</li>
+                </ul>
+
+                <h3>Success Response</h3>
+
+                <p><strong>HTTP Status:</strong> 201 Created</p>
+
+                <p>Message: <code>Bookmark created successfully</code>.</p>
+            </div>
+
+            <!-- Get All Bookmarks -->
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <code>/bookmarks</code>
+
+                <p class="endpoint-description">
+                    Retrieve all bookmarks accessible to the authenticated user.
+                </p>
+
+                <h3>Access Permissions</h3>
+
+                <ul>
+                    <li><strong>Normal User:</strong> Retrieves only their own bookmarks.</li>
+                    <li><strong>Super Admin:</strong> Retrieves bookmarks belonging to all users.</li>
+                </ul>
+
+                <h3>Success Response</h3>
+
+                <p><strong>HTTP Status:</strong> 200 OK</p>
+
+                <p>Message: <code>Bookmarks retrieved successfully</code>.</p>
+            </div>
+
+            <!-- Get Bookmark by ID -->
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <code>/bookmarks/:id</code>
+
+                <p class="endpoint-description">
+                    Retrieve a specific bookmark using its unique ID.
+                </p>
+
+                <h3>Request Parameter</h3>
+
+                <ul>
+                    <li><strong>id:</strong> Unique ID of the bookmark.</li>
+                </ul>
+
+                <h3>Access Permissions</h3>
+
+                <ul>
+                    <li><strong>Normal User:</strong> Can retrieve only their own bookmarks.</li>
+                    <li><strong>Super Admin:</strong> Can retrieve bookmarks belonging to all users.</li>
+                </ul>
+
+                <h3>Responses</h3>
+
+                <ul>
+                    <li><strong>200 OK:</strong> Bookmark retrieved successfully.</li>
+                    <li><strong>404 Not Found:</strong> Bookmark not found or not accessible.</li>
+                </ul>
+            </div>
+
+            <!-- Update Bookmark -->
+            <div class="endpoint">
+                <span class="method put">PUT</span>
+                <code>/bookmarks/:id</code>
+
+                <p class="endpoint-description">
+                    Update an existing bookmark using its unique ID.
+                </p>
+
+                <h3>Request Parameter</h3>
+
+                <ul>
+                    <li><strong>id:</strong> Unique ID of the bookmark to update.</li>
+                </ul>
+
+                <h3>Request Body</h3>
+
+                <pre><code>{
+    "url": "https://updated-example.com",
+    "title": "Updated Website",
+    "description": "Updated description",
+    "category": "Development",
+    "tags": ["updated", "reference"]
+}</code></pre>
+
+                <p>
+                  Send the complete set of desired bookmark values.
+Optional fields omitted from the request default to NULL,
+while tags default to an empty array.
+                </p>
+
+                <h3>Success Response</h3>
+
+                <p><strong>HTTP Status:</strong> 200 OK</p>
+
+                <p>Message: <code>Bookmark updated successfully</code>.</p>
+
+                <h3>Error Response</h3>
+
+                <p><strong>404 Not Found:</strong> Bookmark not found or not accessible.</p>
+            </div>
+
+            <!-- Delete Bookmark -->
+            <div class="endpoint">
+                <span class="method delete">DELETE</span>
+                <code>/bookmarks/:id</code>
+
+                <p class="endpoint-description">
+                    Delete a bookmark using its unique ID.
+                </p>
+
+                <h3>Request Parameter</h3>
+
+                <ul>
+                    <li><strong>id:</strong> Unique ID of the bookmark to delete.</li>
+                </ul>
+
+                <h3>Success Response</h3>
+
+                <p><strong>HTTP Status:</strong> 200 OK</p>
+
+                <p>Message: <code>Bookmark deleted successfully</code>.</p>
+
+                <h3>Error Response</h3>
+
+                <p><strong>404 Not Found:</strong> Bookmark not found or not accessible.</p>
+            </div>
+        </section>
+
+        <!-- Access Permissions -->
+        <section id="permissions">
+            <h2>Access Permissions</h2>
+
+            <p>
+                API access is controlled according to the authenticated
+                user's role.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operation</th>
+                        <th>Normal User</th>
+                        <th>Super Admin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Create Notes / Bookmarks</td>
+                        <td>Own records</td>
+                        <td>Allowed</td>
+                    </tr>
+                    <tr>
+                        <td>View All Notes / Bookmarks</td>
+                        <td>Own records only</td>
+                        <td>All records</td>
+                    </tr>
+                    <tr>
+                        <td>View by ID</td>
+                        <td>Own records only</td>
+                        <td>All records</td>
+                    </tr>
+                    <tr>
+                        <td>Update by ID</td>
+                        <td>Own records only</td>
+                        <td>All records</td>
+                    </tr>
+                    <tr>
+                        <td>Delete by ID</td>
+                        <td>Own records only</td>
+                        <td>All records</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note">
+                Normal users cannot access another user's notes or
+                bookmarks. Super Admin has access to records belonging
+                to all users.
+            </div>
+        </section>
+
+        <!-- Responses and Errors -->
+        <section id="responses">
+            <h2>Responses & Errors</h2>
+
+            <p>
+                API responses are returned in JSON format.
+               Each response includes a success indicator and either
+a descriptive message or an error field, depending on the result.
+            </p>
+
+            <h3> General HTTP Status Codes</h3>
+
+            <ul>
+                <li><strong>200 OK:</strong> Request completed successfully.</li>
+                <li><strong>201 Created:</strong> Resource created successfully.</li>
+                <li><strong>400 Bad Request:</strong> Invalid request data.</li>
+                <li><strong>401 Unauthorized:</strong> Missing or invalid authentication.</li>
+                <li><strong>403 Forbidden:</strong> Authenticated user does not have permission.</li>
+                <li><strong>404 Not Found:</strong> Requested resource not found or not accessible.</li>
+                <li><strong>409 Conflict:</strong> Resource conflict, where applicable.</li>
+                <li><strong>500 Internal Server Error:</strong> Unexpected server error.</li>
+            </ul>
+
+            <h3>Example: Successful Response</h3>
+
+            <pre><code>{
+    "success": true,
+    "message": "Note created successfully",
+    "data": {
+        "id": 1,
+        "title": "My First Note",
+        "content": "This is my note content.",
+        "tags": ["personal", "important"]
+    }
+}</code></pre>
+
+            <h3>Example: Validation Error</h3>
+
+            <pre><code>{
+    "success": false,
+    "error": "Title is required"
+}</code></pre>
+
+            <h3>Example: Authentication Error</h3>
+
+            <pre><code>{
+    "success": false,
+    "message": "Invalid API key"
+}</code></pre>
+
+            <h3>Example: Resource Not Found</h3>
+
+            <pre><code>{
+    "success": false,
+    "error": "Note not found"
+}</code></pre>
+        </section>
+
+        <!-- Security Guidelines -->
+        <section id="security">
+            <h2>Security Guidelines</h2>
+
+            <div class="security">
+                <strong>Important Security Notice</strong>
+
+                <ul>
+                    <li>Keep your API key confidential.</li>
+                    <li>Never publish your API key in public repositories.</li>
+                    <li>Do not expose secret API keys in frontend code.</li>
+                    <li>Store API credentials in secure environment variables.</li>
+                    <li>Use HTTPS when connecting to the deployed API.</li>
+                    <li>Do not share your credentials with unauthorized users.</li>
+                    <li>Contact your administrator if your API key is compromised.</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            Notes & Bookmarks API · Developer Documentation
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

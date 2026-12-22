@@ -1,0 +1,976 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes & Bookmarks API Documentation</title>
+
+    <style>
+        
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #F5EDE5;
+    color: #44352D;
+    line-height: 1.7;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    background: #3E3028;
+    color: #FAF6F1;
+    padding: 28px 18px;
+    overflow-y: auto;
+}
+
+.brand {
+    font-size: 19px;
+    font-weight: bold;
+    padding: 0 12px 25px;
+    border-bottom: 1px solid #665044;
+    color: #FAF6F1;
+}
+
+.brand span {
+    display: block;
+    color: #D1BDAA;
+    font-size: 12px;
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+.nav-title {
+    color: #C5A68A;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 25px 12px 10px;
+}
+
+.sidebar a {
+    display: block;
+    color: #E8DCCF;
+    text-decoration: none;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.sidebar a:hover {
+    background: #665044;
+    color: #FFFFFF;
+}
+
+.main {
+    margin-left: 260px;
+    padding: 40px 55px;
+    max-width: 1450px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.version {
+    background: #E5D2C0;
+    color: #604735;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+    color: #3E3028;
+}
+
+        
+h2 {
+    font-size: 24px;
+    color: #3E3028;
+    margin-bottom: 18px;
+}
+
+h3 {
+    font-size: 17px;
+    margin: 20px 0 10px;
+    color: #604735;
+}
+
+p {
+    margin-bottom: 15px;
+    color: #6B5A4D;
+}
+
+section {
+    background: #FAF6F1;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #E5D6C8;
+    scroll-margin-top: 25px;
+}
+
+.subtitle {
+    font-size: 16px;
+    max-width: 750px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.info-card {
+    background: #EFE3D8;
+    border: 1px solid #DDC8B5;
+    padding: 20px;
+    border-radius: 9px;
+}
+
+.info-card strong {
+    display: block;
+    font-size: 23px;
+    color: #604735;
+}
+
+.info-card span {
+    color: #806B5B;
+    font-size: 13px;
+}
+
+.base-url {
+    background: #3E3028;
+    color: #F0DCC8;
+    padding: 15px;
+    border-radius: 7px;
+    font-family: Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+.endpoint {
+    border: 1px solid #E2D2C4;
+    border-radius: 9px;
+    margin: 18px 0;
+    overflow: hidden;
+}
+
+.endpoint-head {
+    padding: 13px 16px;
+    background: #F0E5DB;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.method {
+    display: inline-block;
+    min-width: 65px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+.get { background: #617A61; }
+.post { background: #80624D; }
+.put { background: #A17A45; }
+.delete { background: #995D53; }
+
+.endpoint-path {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    color: #44352D;
+}
+
+.endpoint-body {
+    padding: 16px;
+}
+
+.endpoint-body p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+pre {
+    background: #3E3028;
+    color: #F5E9DE;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 12px 0 20px;
+    white-space: pre;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+.note {
+    background: #F2E4D2;
+    border-left: 4px solid #A17A45;
+    padding: 13px 16px;
+    margin: 15px 0;
+    color: #634A32;
+    font-size: 14px;
+}
+
+.success {
+    background: #E7EDE3;
+    border-left: 4px solid #71866A;
+    padding: 13px 16px;
+    color: #425A3D;
+    margin: 15px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #E5D8CC;
+}
+
+th {
+    background: #EADBCD;
+    color: #49382D;
+}
+
+td {
+    color: #6B5A4D;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #897565;
+    font-size: 13px;
+}
+
+
+        @media (max-width: 850px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 25px 16px;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            Notes & Bookmarks
+            <span>API Developer Documentation</span>
+        </div>
+
+        <div class="nav-title">Getting Started</div>
+        <a href="#overview">Overview</a>
+        <a href="#getting-started">Getting Started</a>
+        <a href="#authentication">Authentication</a>
+
+        <div class="nav-title">Normal User APIs</div>
+        <a href="#user-notes">Notes Management</a>
+        <a href="#user-bookmarks">Bookmarks Management</a>
+
+        <div class="nav-title">Super Admin APIs</div>
+        <a href="#admin-notes">Manage User Notes</a>
+        <a href="#admin-bookmarks">Manage User Bookmarks</a>
+
+        <div class="nav-title">Reference</div>
+        <a href="#examples">Request Examples</a>
+        <a href="#responses">Response Examples</a>
+        <a href="#status-codes">Status Codes</a>
+        <a href="#permissions">Permissions</a>
+        <a href="#integration">Integration Guide</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <strong>Developer Portal</strong>
+            <span class="version">API Version 1.0</span>
+        </div>
+
+        <section id="overview">
+            <h1>Notes & Bookmarks API</h1>
+
+            <p class="subtitle">
+                Welcome to the Notes Management & Bookmark Manager API.
+                This API allows authenticated users to create, retrieve,
+                update and delete their personal notes and bookmarks.
+                Super Admins can also manage records belonging to specific users.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <strong>REST</strong>
+                    <span>API Architecture</span>
+                </div>
+
+                <div class="info-card">
+                    <strong>JSON</strong>
+                    <span>Data Format</span>
+                </div>
+
+                <div class="info-card">
+                    <strong>API Key</strong>
+                    <span>Authentication</span>
+                </div>
+
+                <div class="info-card">
+                    <strong>CRUD</strong>
+                    <span>Data Operations</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="getting-started">
+            <h2>Getting Started</h2>
+
+            <p>
+                The API uses a common base URL for all endpoints.
+                Start the Node.js server before making API requests.
+            </p>
+
+            <h3>Base URL</h3>
+
+            <div class="base-url">
+                http://localhost:3000/api/v1
+            </div>
+
+            <h3>Requirements</h3>
+
+            <ul>
+                <li>Node.js server running.</li>
+                <li>MySQL database connected.</li>
+                <li>A valid account and API key.</li>
+                <li>Postman or another HTTP client.</li>
+            </ul>
+        </section>
+
+        <section id="authentication">
+            <h2>Authentication</h2>
+
+            
+<p>
+    API requests are authenticated using either an API key
+    or a JWT access token.
+</p>
+
+<p>
+    <strong>API Key Authentication:</strong>
+    Include your API key in the x-api-key request header.
+</p>
+
+<p>
+    <strong>JWT Authentication:</strong>
+    Include your access token in the Authorization request
+    header using the Bearer scheme.
+</p>
+
+<p>
+    <strong>Documentation Access:</strong>
+    The documentation endpoint (/api/v1/docs) requires an
+    API key only. JWT access tokens are not accepted for this endpoint.
+</p>
+
+
+            <h3>Required Header</h3>
+
+            <pre><code>x-api-key: YOUR_API_KEY
+Content-Type: application/json</code></pre>
+<h3>Alternative JWT Header</h3>
+
+<pre><code>Authorization: Bearer YOUR_ACCESS_TOKEN
+Content-Type: application/json</code></pre>
+
+            <div class="success">
+                Both Normal Users and Super Admins can use their
+                respective valid API keys.
+            </div>
+
+            <div class="note">
+                Never share your API key publicly or commit it to GitHub.
+                Do not include API keys in URLs or frontend source code.
+            </div>
+
+            <h3>Documentation Access</h3>
+
+            <p>
+                The API documentation endpoint is protected separately
+                and accepts an API key through the x-api-key header.
+                JWT access tokens alone are not accepted for this endpoint.
+            </p>
+
+            <pre><code>GET /api/v1/docs
+
+Header:
+x-api-key: YOUR_API_KEY</code></pre>
+        </section>
+
+        <section id="user-notes">
+            <h2>Normal User - Notes Management</h2>
+
+            <p>
+                Normal Users can create, retrieve, update and delete
+                notes belonging to their own account.
+            </p>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-path">/notes</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Create Note</strong>
+                    <p>Creates a new note for the authenticated user.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/notes</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Get All Notes</strong>
+                    <p>Retrieves notes belonging to the authenticated user.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/notes/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Get Note By ID</strong>
+                    <p>Retrieves one of the authenticated user's notes.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method put">PUT</span>
+                    <span class="endpoint-path">/notes/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Update Note</strong>
+                    <p>Updates a note belonging to the authenticated user.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method delete">DELETE</span>
+                    <span class="endpoint-path">/notes/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Delete Note</strong>
+                    <p>Deletes a note belonging to the authenticated user.</p>
+                </div>
+            </div>
+
+            <h3>Create Note Request Body</h3>
+
+            <pre><code>{
+  "title": "My First Note",
+  "content": "This is my note content.",
+  "tags": ["study", "important"]
+}</code></pre>
+
+            <p>
+                Title and content are required strings.
+                Tags are optional and must be an array of strings.
+            </p>
+
+            <h3>Update Note Request Body</h3>
+
+            <pre><code>{
+  "title": "Updated Note",
+  "content": "Updated note content.",
+  "tags": ["updated", "study"]
+}</code></pre>
+
+            <div class="note">
+                For the Normal User update endpoint, provide title,
+                content and tags because the current controller passes
+                these fields directly to the update model.
+            </div>
+        </section>
+
+        <section id="user-bookmarks">
+            <h2>Normal User - Bookmarks Management</h2>
+
+            <p>
+                Normal Users can manage bookmarks belonging to their
+                own accounts.
+            </p>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-path">/bookmarks</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Create Bookmark</strong>
+                    <p>Creates a bookmark for the authenticated user.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/bookmarks</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Get All Bookmarks</strong>
+                    <p>Retrieves the authenticated user's bookmarks.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/bookmarks/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Get Bookmark By ID</strong>
+                    <p>Retrieves one bookmark belonging to the user.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method put">PUT</span>
+                    <span class="endpoint-path">/bookmarks/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Update Bookmark</strong>
+                    <p>Updates an existing user bookmark.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method delete">DELETE</span>
+                    <span class="endpoint-path">/bookmarks/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Delete Bookmark</strong>
+                    <p>Deletes an existing user bookmark.</p>
+                </div>
+            </div>
+
+            <h3>Create Bookmark Request Body</h3>
+
+            <pre><code>{
+  "url": "https://example.com",
+  "title": "Example Bookmark",
+  "description": "Important reference",
+  "category": "Study",
+  "tags": ["study", "reference"]
+}</code></pre>
+
+            <p>
+                The URL is required. Other fields are optional
+                according to the current Bookmark API implementation.
+            </p>
+        </section>
+
+        <section id="admin-notes">
+            <h2>Super Admin - Notes Management</h2>
+
+            <p>
+Super Admins can manage notes for specific users.
+These endpoints require valid authentication
+(API key or JWT access token) and Super Admin authorization.
+            </p>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-path">/superadmin/users/:user_id/notes</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Create User Note</strong>
+                    <p>Creates a note for a specified user.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/superadmin/users/:user_id/notes</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Get User Notes</strong>
+                    <p>Retrieves all notes of a specified user.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/superadmin/users/:user_id/notes/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Get User Note By ID</strong>
+                    <p>Retrieves one note belonging to a specified user.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method put">PUT</span>
+                    <span class="endpoint-path">/superadmin/users/:user_id/notes/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Update User Note</strong>
+                    <p>Updates a specified user's note.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method delete">DELETE</span>
+                    <span class="endpoint-path">/superadmin/users/:user_id/notes/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Delete User Note</strong>
+                    <p>Deletes a specified user's note.</p>
+                </div>
+            </div>
+
+            <h3>Super Admin Create Note Body</h3>
+
+            <pre><code>{
+  "title": "Admin Created Note",
+  "content": "Note created by Super Admin.",
+  "tags": ["admin", "important"]
+}</code></pre>
+
+            <p>
+                Replace :user_id with the actual user ID and :id
+                with the actual note ID.
+            </p>
+        </section>
+
+        <section id="admin-bookmarks">
+            <h2>Super Admin - Bookmarks Management</h2>
+
+            <p>
+                Super Admins can create, view, update and delete
+                bookmarks for specific users.
+            </p>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-path">/superadmin/users/:user_id/bookmarks</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Create User Bookmark</strong>
+                    <p>Creates a bookmark for a specified user.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/superadmin/users/:user_id/bookmarks</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Get User Bookmarks</strong>
+                    <p>Retrieves all bookmarks belonging to a specified user.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/superadmin/users/:user_id/bookmarks/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Get User Bookmark By ID</strong>
+                    <p>Retrieves one bookmark belonging to a specified user.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method put">PUT</span>
+                    <span class="endpoint-path">/superadmin/users/:user_id/bookmarks/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Update User Bookmark</strong>
+                    <p>Updates a specified user's bookmark.</p>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head">
+                    <span class="method delete">DELETE</span>
+                    <span class="endpoint-path">/superadmin/users/:user_id/bookmarks/:id</span>
+                </div>
+                <div class="endpoint-body">
+                    <strong>Delete User Bookmark</strong>
+                    <p>Deletes a specified user's bookmark.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="examples">
+            <h2>Request Examples</h2>
+
+            <h3>Node.js Fetch Example - Create Note</h3>
+
+            <pre><code>const response = await fetch(
+  'http://localhost:3000/api/v1/notes',
+  {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': process.env.API_KEY
+    },
+    body: JSON.stringify({
+      title: 'My Note',
+      content: 'My note content',
+      tags: ['important']
+    })
+  }
+);
+
+const result = await response.json();
+console.log(result);</code></pre>
+
+            <div class="note">
+                Store your API key in an environment variable.
+                Never hardcode a real API key in shared source code.
+            </div>
+        </section>
+
+        <section id="responses">
+            <h2>Response Examples</h2>
+
+            <h3>Successful Note Creation - HTTP 201</h3>
+
+            <pre><code>{
+  "success": true,
+  "message": "Note created successfully",
+  "data": {
+    "id": 1,
+    "title": "My First Note",
+    "content": "This is my note content.",
+    "tags": ["study", "important"]
+  }
+}</code></pre>
+
+            <h3>Authentication Error - HTTP 401</h3>
+
+            <pre><code>{
+  "success": false,
+  "message": "Invalid API key"
+}</code></pre>
+
+            <h3>Forbidden - HTTP 403</h3>
+
+            <pre><code>{
+  "success": false,
+  "message": "Only Super Admin can perform this action"
+}</code></pre>
+
+            <p>
+                Response data depends on the endpoint and the
+                authenticated user's permissions.
+            </p>
+        </section>
+
+        <section id="status-codes">
+            <h2>HTTP Status Codes</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>200</td>
+                        <td>OK</td>
+                        <td>Request completed successfully.</td>
+                    </tr>
+                    <tr>
+                        <td>201</td>
+                        <td>Created</td>
+                        <td>Resource created successfully.</td>
+                    </tr>
+                    <tr>
+                        <td>400</td>
+                        <td>Bad Request</td>
+                        <td>Invalid request data or validation error.</td>
+                    </tr>
+                    <tr>
+                        <td>401</td>
+                        <td>Unauthorized</td>
+                        <td>Missing or invalid authentication credentials.</td>
+                    </tr>
+                    <tr>
+                        <td>403</td>
+                        <td>Forbidden</td>
+                        <td>Insufficient permissions.</td>
+                    </tr>
+                    <tr>
+                        <td>404</td>
+                        <td>Not Found</td>
+                        <td>Requested resource does not exist or is inaccessible.</td>
+                    </tr>
+                    <tr>
+                        <td>500</td>
+                        <td>Internal Server Error</td>
+                        <td>Unexpected server-side error.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="permissions">
+            <h2>Role-Based Permissions</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Normal User</th>
+                        <th>Super Admin</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Manage own notes</td>
+                        <td>Allowed</td>
+                        <td>Allowed</td>
+                    </tr>
+                    <tr>
+                        <td>Manage own bookmarks</td>
+                        <td>Allowed</td>
+                        <td>Allowed</td>
+                    </tr>
+                    <tr>
+                        <td>Manage another user's notes</td>
+                        <td>Not Allowed</td>
+                        <td>Allowed through admin routes</td>
+                    </tr>
+                    <tr>
+                        <td>Manage another user's bookmarks</td>
+                        <td>Not Allowed</td>
+                        <td>Allowed through admin routes</td>
+                    </tr>
+                    <tr>
+                        <td>View user ID in note responses</td>
+                        <td>Hidden</td>
+                        <td>Visible</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+               Super Admin routes support API key or JWT authentication
+and enforce role-based authorization.
+            </p>
+        </section>
+
+        <section id="integration">
+            <h2>Integration Guide</h2>
+
+            <h3>Step 1: Obtain an API Key</h3>
+            <p>
+                Use the API key assigned to your account.
+                Contact the Super Admin if you need assistance.
+            </p>
+
+            <h3>Step 2: Configure the API Base URL</h3>
+
+            <pre><code>const API_BASE_URL =
+  'http://localhost:3000/api/v1';</code></pre>
+
+            <h3>Step 3: Add Authentication Headers</h3>
+
+            <pre><code>const headers = {
+  'Content-Type': 'application/json',
+  'x-api-key': process.env.API_KEY
+};</code></pre>
+
+            <h3>Step 4: Send API Requests</h3>
+
+            <p>
+                Select the required endpoint, send the request
+                with the correct HTTP method and handle the JSON response.
+            </p>
+
+            <div class="success">
+                Your application is now ready to integrate with
+                the Notes Management & Bookmark Manager API.
+            </div>
+        </section>
+
+        <div class="footer">
+            Notes Management & Bookmark Manager API Documentation
+            <br>
+            API Version 1.0
+        </div>
+
+    </main>
+
+</body>
+</html>
