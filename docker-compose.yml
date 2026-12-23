@@ -1,10 +1,7 @@
 services:
   mayuri-db:
     image: mysql:8.0
-    container_name: mayuri-db
     restart: unless-stopped
-    ports:
-      - "3307:3306"
     environment:
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
       MYSQL_DATABASE: notes_mayuri_db
@@ -15,38 +12,28 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-    networks:
-      - mayuri-net
 
   mayuri-app:
-    image: notes-deploy-app
     build:
-      context: /var/www/html/project_mayuri/app/notes-bookmark-manager
-    container_name: mayuri-app
+      context: .
     restart: unless-stopped
     depends_on:
       mayuri-db:
         condition: service_healthy
-    ports:
-      - "3001:3000"
-    env_file:
-      - /var/www/html/project_mayuri/app/notes-bookmark-manager/.env
+    expose:
+      - "3005"
     environment:
-      PORT: 3000
-      NODE_ENV: development
+      PORT: ${PORT:-3005}
+      NODE_ENV: ${NODE_ENV:-production}
       DB_HOST: mayuri-db
       DB_PORT: 3306
-      DB_USER: root
-      DB_PASSWORD: ""
-      DB_NAME: notes_mayuri_db
-      CORS_ORIGIN: http://mayuri.local
-    networks:
-      - mayuri-net
-
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      DB_NAME: ${DB_NAME:-notes_mayuri_db}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRE: ${JWT_EXPIRE:-24h}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
 
 volumes:
   mayuri_mysql_data:
 
-networks:
-  mayuri-net:
-    driver: bridge
