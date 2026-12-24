@@ -16,7 +16,6 @@ FROM node:22-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV PORT=3005
 ENV NEXT_TELEMETRY_DISABLED=1
 
 # Copy production dependencies
@@ -31,7 +30,5 @@ RUN mkdir -p /app/logs \
 
 # Run as non-root user
 USER node
-
-EXPOSE 3005
 
 CMD ["node", "src/server.js"]
